@@ -38,7 +38,9 @@ struct task_security_struct {
 	u64 flags;
 } __randomize_layout;
 
-#define TSEC_ALL_FLAGS (0)
+#define TSEC_FLAG_DENY_PROCESS_PTRACE (1 << 8)
+
+#define TSEC_ALL_FLAGS (TSEC_FLAG_DENY_PROCESS_PTRACE)
 
 enum label_initialized {
 	LABEL_INVALID,		/* invalid or not initialized */

@@ -629,6 +629,7 @@ static int resolve_context_types(struct selinux_load_state *lstate, struct conte
 
 #define RESOLVE_TYPE(t) rc = resolve_context_type(lstate, #t, &types->t); if (rc) return rc
 
+	RESOLVE_TYPE(crash_dump);
 	RESOLVE_TYPE(webview_zygote);
 	RESOLVE_TYPE(zygote);
 

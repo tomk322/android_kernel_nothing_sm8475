@@ -88,6 +88,7 @@ struct selinux_avc;
 struct selinux_policy;
 
 struct context_types {
+	u32 crash_dump;
 	u32 webview_zygote;
 	u32 zygote;
 };
