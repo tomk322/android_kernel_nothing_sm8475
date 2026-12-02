@@ -92,6 +92,16 @@ int ksu_install_fd(void)
     return ksu_install_fd_with_permissions(O_CLOEXEC, 0);
 }
 
+int ksu_install_manager_fd(void)
+{
+    // No O_CLOEXEC: with exec-based app spawning the zygote child calls
+    // execve(app_process) after setresuid(), which would close a CLOEXEC fd
+    // and leave the manager without its driver fd. Supercall permissions are
+    // checked against the caller's uid, so an fd inherited by the manager's
+    // children grants nothing beyond what their own uid allows.
+    return ksu_install_fd_with_permissions(0, 0);
+}
+
 int ksu_install_su_fd(void)
 {
     // This descriptor must be installed after the exec into ksud.
