@@ -1306,6 +1306,10 @@ void __set_fixmap(enum fixed_addresses idx,
 		flush_tlb_kernel_range(addr, addr+PAGE_SIZE);
 	}
 }
+#if IS_ENABLED(CONFIG_KSU_SUSFS_GUARD)
+/* used by the in-tree SUSFS guard module (drivers/susfs) */
+EXPORT_SYMBOL_GPL(__set_fixmap);
+#endif
 
 void *__init fixmap_remap_fdt(phys_addr_t dt_phys, int *size, pgprot_t prot)
 {

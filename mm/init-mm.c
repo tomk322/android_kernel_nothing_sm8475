@@ -11,6 +11,7 @@
 #include <linux/atomic.h>
 #include <linux/user_namespace.h>
 #include <asm/mmu.h>
+#include <linux/export.h>
 
 #ifndef INIT_MM_CONTEXT
 #define INIT_MM_CONTEXT(name)
@@ -43,3 +44,7 @@ struct mm_struct init_mm = {
 	.cpu_bitmap	= CPU_BITS_NONE,
 	INIT_MM_CONTEXT(init_mm)
 };
+#if IS_ENABLED(CONFIG_KSU_SUSFS_GUARD)
+/* used by the in-tree SUSFS guard module (drivers/susfs) */
+EXPORT_SYMBOL_GPL(init_mm);
+#endif

@@ -192,6 +192,10 @@ long strncpy_from_kernel_nofault(char *dst, const void *unsafe_addr, long count)
 	return ret ? -EFAULT : src - unsafe_addr;
 }
 #endif /* HAVE_GET_KERNEL_NOFAULT */
+#if IS_ENABLED(CONFIG_KSU_SUSFS_GUARD)
+/* used by the in-tree SUSFS guard module (drivers/susfs) */
+EXPORT_SYMBOL_GPL(copy_to_kernel_nofault);
+#endif
 
 /**
  * copy_from_user_nofault(): safely attempt to read from a user-space location

@@ -9,8 +9,15 @@
 #include <linux/seq_file.h>
 #include <linux/bootconfig.h>
 #include <linux/slab.h>
+#include <linux/export.h>
 
+#if IS_ENABLED(CONFIG_KSU_SUSFS_GUARD)
+/* used by the in-tree SUSFS guard module (drivers/susfs) */
+char *saved_boot_config;
+EXPORT_SYMBOL_GPL(saved_boot_config);
+#else
 static char *saved_boot_config;
+#endif
 
 static int boot_config_proc_show(struct seq_file *m, void *v)
 {

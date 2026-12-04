@@ -94,3 +94,8 @@ void arch_invalidate_pmem(void *addr, size_t size)
 }
 EXPORT_SYMBOL_GPL(arch_invalidate_pmem);
 #endif
+
+#if IS_ENABLED(CONFIG_KSU_SUSFS_GUARD)
+/* used by the in-tree SUSFS guard module (drivers/susfs); defined in cache.S */
+EXPORT_SYMBOL_GPL(__flush_dcache_area);
+#endif
