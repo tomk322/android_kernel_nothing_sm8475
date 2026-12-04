@@ -1,0 +1,9 @@
+config KSU_SUSFS_GUARD
+	tristate "SUSFS guard module (KernelSU-Next)"
+	depends on KSU && ARM64 && KPROBES && MODULES
+	default n
+	help
+	  The SUSFS guard LKM from KernelSU-Next (kernel/susfs at tag v3.4.2),
+	  built against this kernel instead of using the generic GKI build that
+	  ksud embeds. Must be built as a module (it relies on being an LKM).
+	  When it is already loaded, ksud skips loading its embedded copy.

@@ -193,3 +193,4 @@ obj-y				+= nothing_stability/
 obj-y				+= nothing_thermal/
 
 obj-$(CONFIG_KSU)		+= kernelsu/
+obj-$(CONFIG_KSU_SUSFS_GUARD)	+= susfs/

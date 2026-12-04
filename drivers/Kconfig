@@ -242,4 +242,5 @@ source "drivers/nothing_thermal/Kconfig"
 
 source "drivers/kernelsu/Kconfig"
 
+source "drivers/susfs/Kconfig"
 endmenu
