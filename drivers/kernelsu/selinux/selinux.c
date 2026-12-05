@@ -119,6 +119,11 @@ static int transive_to_domain(const char *domain, struct cred *cred, bool clear_
         tsec->create_sid = 0;
         tsec->keycreate_sid = 0;
         tsec->sockcreate_sid = 0;
+#ifdef TSEC_ALL_FLAGS
+        // Per-app SELinux flags set by zygote (ptrace restrictions) are inherited from the app
+        // that asked for root. A root shell shouldn't keep them.
+        tsec->flags = 0;
+#endif
         if (clear_exec_sid) {
             tsec->exec_sid = 0;
         }
